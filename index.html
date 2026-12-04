@@ -1,0 +1,1088 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>25 Días de Magia para Danitza ✨ | Calendario de Adviento</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Playfair Display (elegante y romántica) y Poppins (suave y legible) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        script: ['"Playfair Display"', 'serif'],
+                        festive: ['"Playfair Display"', 'serif'],
+                        sans: ['Poppins', 'sans-serif'],
+                    },
+                    colors: {
+                        xmas: {
+                            night: '#0e071a',
+                            pine: '#1c0f33',
+                            emerald: '#2b164d',
+                            crimson: '#6d1d5c',
+                            berry: '#93267a',
+                            lilac: '#c4b5fd',
+                            lavender: '#a78bfa',
+                            deepPurple: '#2e1065',
+                            gold: '#f3c65f',
+                            goldLight: '#fce59d',
+                            cream: '#fdf8f0',
+                            koya: '#7cc6fe'
+                        }
+                    },
+                    animation: {
+                        'twinkle': 'twinkle 3s ease-in-out infinite',
+                        'float-slow': 'floatSlow 5s ease-in-out infinite',
+                        'spin-slow': 'spin 12s linear infinite',
+                        'pulse-gold': 'pulseGold 3s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        twinkle: {
+                            '0%, 100%': { opacity: 0.3, transform: 'scale(0.95)' },
+                            '50%': { opacity: 1, transform: 'scale(1.15)' },
+                        },
+                        floatSlow: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-8px)' },
+                        },
+                        pulseGold: {
+                            '0%, 100%': { boxShadow: '0 0 18px rgba(243, 198, 95, 0.35)' },
+                            '50%': { boxShadow: '0 0 32px rgba(243, 198, 95, 0.7)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Fondo texturizado navideño en tonos morado oscuro, lavanda y dorado */
+        body {
+            background: radial-gradient(circle at top center, #2d1654 0%, #170b2e 45%, #090412 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Lienzo de nieve */
+        #snow-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* Estilo de Sobre Navideño Detallado en Tonos Lila Pastel, Lavanda y Morado Profundo */
+        .envelope-card {
+            transition: all 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+            transform-style: preserve-3d;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            background-image: repeating-linear-gradient(
+                135deg,
+                rgba(255, 255, 255, 0.03) 0px,
+                rgba(255, 255, 255, 0.03) 2px,
+                transparent 2px,
+                transparent 8px
+            );
+        }
+
+        .envelope-card:hover:not(.locked) {
+            transform: translateY(-7px) scale(1.03);
+            box-shadow: 0 18px 34px -6px rgba(196, 181, 253, 0.38), 0 0 20px rgba(243, 198, 95, 0.35);
+        }
+
+        /* Animación de apertura de solapa al tocar un sobre abierto */
+        .envelope-flap {
+            transition: transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+            transform-origin: top center;
+        }
+
+        .envelope-card:hover:not(.locked) .envelope-flap,
+        .envelope-card.opening .envelope-flap {
+            transform: rotateX(165deg);
+        }
+
+        .envelope-card.opening {
+            transform: scale(1.06) translateY(-6px);
+        }
+
+        /* Alineación limpia de títulos y emojis para evitar saltos de línea huérfanos */
+        .surprise-title {
+            white-space: normal;
+            text-wrap: balance;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 0.3rem;
+        }
+
+        /* Guirnalda de luces superior */
+        .light-bulb {
+            width: 12px;
+            height: 18px;
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            animation: bulbGlow 2s infinite alternate;
+        }
+
+        @keyframes bulbGlow {
+            0% { opacity: 0.45; filter: brightness(0.8); }
+            100% { opacity: 1; filter: brightness(1.3); }
+        }
+    </style>
+</head>
+<body class="text-xmas-cream font-sans antialiased selection:bg-xmas-gold selection:text-xmas-night">
+
+    <!-- Lienzo de Nieve Animada -->
+    <canvas id="snow-canvas"></canvas>
+
+    <!-- Reproductor Nativo de Audio Local -->
+    <audio id="bg-music" src="mikrokosmos.mp3" loop preload="auto"></audio>
+
+    <!-- Pantalla de Portada (Welcome Screen) -->
+    <section id="welcome-screen" class="fixed inset-0 z-50 flex items-center justify-center p-5 bg-[radial-gradient(circle_at_top,#351966_0%,#180b30_55%,#090412_100%)] transition-all duration-700 ease-out">
+        <div class="relative max-w-xl w-full bg-xmas-pine/75 backdrop-blur-xl border-2 border-xmas-gold/50 rounded-3xl p-7 sm:p-11 text-center shadow-[0_0_60px_rgba(243,198,95,0.25)]">
+            <!-- Esquinas decorativas doradas -->
+            <div class="absolute top-3.5 left-3.5 w-4 h-4 border-t-2 border-l-2 border-xmas-gold/70 rounded-tl-lg"></div>
+            <div class="absolute top-3.5 right-3.5 w-4 h-4 border-t-2 border-r-2 border-xmas-gold/70 rounded-tr-lg"></div>
+            <div class="absolute bottom-3.5 left-3.5 w-4 h-4 border-b-2 border-l-2 border-xmas-gold/70 rounded-bl-lg"></div>
+            <div class="absolute bottom-3.5 right-3.5 w-4 h-4 border-b-2 border-r-2 border-xmas-gold/70 rounded-br-lg"></div>
+
+            <!-- Detalle sutil de Koya / Estrella -->
+            <div class="inline-flex items-center justify-center gap-2.5 px-4 py-1.5 rounded-full bg-black/35 border border-xmas-gold/40 mb-5 animate-float-slow">
+                <span class="text-lg" role="img" aria-label="Koya">🐨</span>
+                <i class="fa-solid fa-star text-xs text-xmas-gold animate-spin-slow"></i>
+                <span class="font-festive text-[11px] uppercase tracking-[0.22em] text-xmas-goldLight">Edición Especial</span>
+            </div>
+
+            <h1 class="font-script italic font-bold text-4xl sm:text-6xl text-transparent bg-clip-text bg-gradient-to-b from-xmas-goldLight via-xmas-gold to-amber-400 drop-shadow-[0_4px_14px_rgba(243,198,95,0.35)] py-1 leading-tight">
+                25 Días de Magia para Danitza ✨
+            </h1>
+
+            <p class="mt-4 text-sm sm:text-base text-purple-100/95 leading-relaxed max-w-md mx-auto font-medium">
+                Cada casilla guarda una canción, un recuerdo o una pequeña sorpresa pensada para ti mientras contamos los días hasta Navidad. Abre una cada día a tu ritmo 💜
+            </p>
+
+            <button onclick="enterCalendar()" class="mt-8 w-full sm:w-auto px-8 py-4 rounded-2xl bg-gradient-to-r from-xmas-gold via-amber-300 to-xmas-gold hover:brightness-110 active:scale-95 text-xmas-night font-sans font-bold text-sm sm:text-base tracking-wide shadow-[0_10px_30px_rgba(243,198,95,0.35)] transition-all cursor-pointer">
+                Abrir mi Calendario 🎄
+            </button>
+        </div>
+    </section>
+
+    <!-- Guirnalda Decorativa de Luces Navideñas -->
+    <div class="relative z-10 w-full overflow-hidden py-2 border-b border-xmas-gold/25 bg-black/25 backdrop-blur-sm">
+        <div id="christmas-lights" class="flex justify-around items-center max-w-7xl mx-auto px-4">
+            <!-- Generado por JS -->
+        </div>
+    </div>
+
+    <!-- Barra Superior de Control (Sonido y Progreso) -->
+    <div class="relative z-20 max-w-6xl mx-auto px-4 pt-4 flex flex-wrap items-center justify-between gap-3">
+        <!-- Contador de días abiertos -->
+        <div class="inline-flex items-center gap-2.5 bg-xmas-pine/85 border border-xmas-gold/35 px-4 py-2 rounded-full backdrop-blur-md shadow-lg">
+            <i class="fa-solid fa-envelope-open-text text-xmas-gold animate-bounce"></i>
+            <span class="text-xs sm:text-sm font-semibold text-xmas-cream">
+                Cartitas descubiertas: <strong id="opened-counter" class="text-xmas-gold font-bold">0</strong> / 25
+            </span>
+        </div>
+
+        <!-- Controles interactivos (Música Mikrokosmos) -->
+        <div class="flex items-center gap-2.5">
+            <button id="sound-toggle" onclick="toggleSound()" class="inline-flex items-center gap-2 bg-xmas-pine/85 hover:bg-xmas-emerald border border-xmas-gold/40 px-4 py-2 rounded-full text-xs font-semibold text-xmas-goldLight transition-all shadow-md cursor-pointer" title="Activar/Silenciar Mikrokosmos">
+                <i id="sound-icon" class="fa-solid fa-volume-high text-xmas-gold"></i>
+                <span id="sound-label">Mikrokosmos: Activa 🎶</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Encabezado Principal Dedicado a Danitza -->
+    <header class="relative z-10 max-w-4xl mx-auto px-4 pt-8 pb-10 text-center">
+        <!-- Adorno superior -->
+        <div class="inline-flex items-center justify-center gap-3 mb-3 text-xmas-gold/90">
+            <span class="h-[1px] w-12 bg-gradient-to-r from-transparent to-xmas-gold"></span>
+            <span class="text-base" role="img" aria-label="Koya">🐨</span>
+            <span class="font-festive text-xs sm:text-sm uppercase tracking-[0.25em] text-xmas-goldLight">Diciembre 2026</span>
+            <i class="fa-solid fa-star text-sm animate-spin-slow"></i>
+            <span class="h-[1px] w-12 bg-gradient-to-l from-transparent to-xmas-gold"></span>
+        </div>
+
+        <!-- Título Súper Bonito para Danitza -->
+        <h2 class="font-script italic font-bold text-5xl sm:text-7xl md:text-8xl text-transparent bg-clip-text bg-gradient-to-b from-xmas-goldLight via-xmas-gold to-amber-500 drop-shadow-[0_4px_12px_rgba(243,198,95,0.3)] py-2 leading-tight">
+            25 Días de Magia para Danitza ✨
+        </h2>
+
+        <p class="mt-3 text-sm sm:text-base md:text-lg text-purple-100/90 max-w-2xl mx-auto leading-relaxed font-medium">
+            Cada sobre guarda una canción, un recuerdo o una pequeña sorpresa pensada para ti mientras contamos los días hasta Navidad. Abre uno cada día a tu ritmo 💜
+        </p>
+
+        <!-- Barra de Progreso Navideña -->
+        <div class="mt-6 max-w-md mx-auto">
+            <div class="w-full h-2.5 bg-black/40 rounded-full overflow-hidden border border-xmas-gold/25 p-0.5">
+                <div id="progress-bar" class="h-full bg-gradient-to-r from-purple-500 via-xmas-gold to-pink-400 rounded-full transition-all duration-700" style="width: 0%"></div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Cuadrícula del Calendario de Adviento (25 Sobres Navideños) -->
+    <main class="relative z-10 max-w-6xl mx-auto px-4 pb-20">
+        <div id="calendar-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4 sm:gap-5">
+            <!-- Los 25 sobres se generan dinámicamente con diseños únicos -->
+        </div>
+    </main>
+
+    <!-- Footer Romántico y Navideño -->
+    <footer class="relative z-10 border-t border-xmas-gold/20 bg-black/30 backdrop-blur-md py-7 text-center px-4">
+        <p class="font-script italic font-bold text-2xl sm:text-3xl text-xmas-gold">Hecho con todo el corazón para Danitza 💜🐨</p>
+        <p class="text-xs text-purple-200/70 mt-1 font-medium">Que esta Navidad esté llena de luz, sonrisas y momentos inolvidables.</p>
+    </footer>
+
+    <!-- Modal Mágico para Mostrar el Contenido de Cada Día -->
+    <div id="day-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md transition-opacity">
+        <div class="relative w-full max-w-lg max-h-[92vh] overflow-y-auto bg-gradient-to-b from-xmas-pine to-xmas-night border-2 border-xmas-gold/60 rounded-3xl p-6 sm:p-8 shadow-[0_0_50px_rgba(243,198,95,0.28)] text-center transform transition-all scale-95 opacity-0" id="modal-box">
+            
+            <!-- Botón Cerrar -->
+            <button onclick="closeModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-black/40 hover:bg-xmas-crimson text-xmas-goldLight hover:text-white border border-xmas-gold/30 flex items-center justify-center transition-colors cursor-pointer z-10">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <span id="modal-day-label" class="font-festive text-[11px] uppercase tracking-[0.22em] text-xmas-gold font-bold block mb-3">
+                Día 1 de Diciembre
+            </span>
+
+            <!-- Ilustración SVG Temática encima del Título -->
+            <div id="modal-illustration" class="w-28 h-28 mx-auto mb-3 rounded-3xl bg-gradient-to-b from-purple-900/60 to-black/50 border border-xmas-gold/40 flex items-center justify-center p-3 shadow-inner">
+                <!-- Ilustración SVG dinámica -->
+            </div>
+
+            <h3 id="modal-title" class="surprise-title font-script italic font-bold text-2xl sm:text-4xl text-xmas-goldLight mt-1 mb-4 leading-snug px-2">
+                Título de la Sorpresa
+            </h3>
+
+            <!-- Contenedor del Mensaje / Sorpresa -->
+            <div class="bg-black/35 border border-xmas-gold/25 rounded-2xl p-5 mb-5 text-left space-y-4">
+                <p id="modal-message" class="text-sm sm:text-base text-xmas-cream/95 leading-relaxed font-medium">
+                    Aquí aparecerá el mensaje especial para Danitza.
+                </p>
+
+                <!-- Espacio opcional para cupón/vale o botones musicales -->
+                <div id="modal-extra-box" class="hidden pt-3 border-t border-xmas-gold/20">
+                    <!-- Se llena dinámicamente -->
+                </div>
+            </div>
+
+            <!-- Botón de acción del Modal -->
+            <button onclick="closeModal()" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-xmas-gold via-amber-300 to-xmas-gold hover:brightness-110 text-xmas-night font-sans font-bold text-sm uppercase tracking-wider shadow-lg transition-all cursor-pointer">
+                Guardar en mi Corazón 💜
+            </button>
+        </div>
+    </div>
+
+    <!-- Notificación Flotante para días bloqueados -->
+    <div id="toast-alert" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden items-center gap-3 bg-xmas-pine border border-xmas-gold text-white px-5 py-3 rounded-full shadow-2xl text-xs sm:text-sm font-semibold">
+        <i class="fa-solid fa-lock text-xmas-gold"></i>
+        <span id="toast-text">¡Aún no es momento de abrir este sobre!</span>
+    </div>
+
+    <script>
+        // =========================================================================
+        // BASE DE DATOS EXACTA DE LOS 25 DÍAS PARA DANITZA (TEXTOS INTACTOS)
+        // =========================================================================
+        const adventDays = [
+            {
+                day: 1,
+                theme: "purple",
+                seal: "heart",
+                title: "Bienvenida a tus 25 días de magia ✨",
+                message: "Quería armar este pequeño rincón navideño solo para ti, para sacarte una sonrisa cada día de diciembre. No tienes que hacer nada más que disfrutar cada sorpresa a tu ritmo.",
+                voucher: null,
+                song: null
+            },
+            {
+                day: 2,
+                theme: "crimson",
+                seal: "star",
+                title: "Lo que más admiro de ti 🌷",
+                message: "Eres una persona con una luz increíble, dedicada, noble y con esa forma tan tuya de darle calidez a todo. Nunca dudes de lo mucho que vales.",
+                voucher: null,
+                song: null
+            },
+            {
+                day: 3,
+                theme: "gold",
+                seal: "heart",
+                title: "Tu buena vibra contagia ✨",
+                message: "Hay personas que tienen el don de hacer que cualquier día normal se sienta más ligero con solo hablar un rato, y tú definitivamente eres una de ellas.",
+                voucher: null,
+                song: null
+            },
+            {
+                day: 4,
+                theme: "purple",
+                seal: "star",
+                title: "Ánimo en tu día 📚",
+                message: "Hoy es 4 de diciembre y solo pasaba a recordarte que tú puedes con todo lo que te propongas esta semana. Confía en ti, todo te va a salir súper bien.",
+                voucher: null,
+                song: null
+            },
+            {
+                day: 5,
+                theme: "crimson",
+                seal: "heart",
+                title: "Un nuevo comienzo a medianoche 🕛",
+                message: "Si hoy tuviste un día pesado, escucha '00:00 (Zero O'Clock)' de BTS. Cuando las agujas del reloj se junten, todo lo malo se reinicia y mañana será un día muchísimo más bonito para ti.",
+                voucher: null,
+                song: {
+                    label: "00:00 (Zero O'Clock) — BTS",
+                    youtube: "https://www.youtube.com/watch?v=Nr3ot5gSvkM",
+                    spotify: "https://open.spotify.com/track/6fqaMyg066xlukvUJWdM2T"
+                }
+            },
+            {
+                day: 6,
+                theme: "lavender",
+                seal: "snowflake",
+                title: "Tu sonrisa ✨",
+                message: "De todas las cosas bonitas que tiene diciembre, ninguna le gana a esa sonrisa tan sincera que tienes cuando algo te hace feliz.",
+                voucher: null,
+                song: null
+            },
+            {
+                day: 7,
+                theme: "lilac",
+                seal: "heart",
+                title: "Un descanso merecido con Koya 🐨",
+                message: "Cuando el sueño o el cansancio te ganen hoy, recuerda que Koya estaría orgulloso de que te tomes una pausa sin culpa. Recarga energías con calma que te lo mereces.",
+                voucher: null,
+                song: null
+            },
+            {
+                day: 8,
+                theme: "deep",
+                seal: "snowflake",
+                title: "Vale oficial por un postre o helado 🍨",
+                message: "Este cupón es válido por un helado, un dulce o ese antojo que más te provoque. Tú eliges el sabor y el día en que tengas un ratito libre.",
+                voucher: "Cupón válido por: Un postre o helado a tu elección 🍨✨",
+                song: null
+            },
+            {
+                day: 9,
+                theme: "lavender",
+                seal: "heart",
+                title: "Lo dedicada que eres 🌟",
+                message: "A veces no te das cuenta, pero la constancia y el corazón que le pones a todo lo que haces inspiran muchísimo. Eres la mejor, Dani.",
+                voucher: null,
+                song: null
+            },
+            {
+                day: 10,
+                theme: "special",
+                seal: "snowflake",
+                title: "Mi flor favorita de diciembre 🤍",
+                message: "Escucha 'Snow Flower' de V hoy; llegaste como una flor blanca en medio del invierno para darle calidez y alegría a mis días, haciéndolo todo más bonito con tu sola presencia.",
+                voucher: null,
+                song: {
+                    label: "Snow Flower — V (feat. Peakboy)",
+                    youtube: "https://www.youtube.com/watch?v=2nY0spA5UL4&list=RD2nY0spA5UL4&start_radio=1",
+                    spotify: "https://open.spotify.com/track/34IGOyXR6cn0YI9VBu8m0y"
+                }
+            },
+            {
+                day: 11,
+                theme: "deep",
+                seal: "heart",
+                title: "Nunca subestimes tu fuerza 💫",
+                message: "Incluso en los días en que sientes que tienes mil cosas encima, sigues adelante con una fuerza admirable. Estoy muy orgulloso de todo lo que logras paso a paso.",
+                voucher: null,
+                song: null
+            },
+            {
+                day: 12,
+                theme: "lavender",
+                seal: "snowflake",
+                title: "Un deseo para ti 🌠",
+                message: "Mi deseo para ti hoy es que la vida te devuelva multiplicada toda esa bondad y alegría que le regalas a los demás, y que nunca te falten motivos para sonreír.",
+                voucher: null,
+                song: null
+            },
+            {
+                day: 13,
+                theme: "lilac",
+                seal: "heart",
+                title: "Un reencuentro muy bonito 📅",
+                message: "Desde aquel 3 de octubre en que volvimos a hablar, cada pequeño momento compartido contigo se ha vuelto de mis recuerdos favoritos de todo este año.",
+                voucher: null,
+                song: null
+            },
+            {
+                day: 14,
+                theme: "special",
+                seal: "snowflake",
+                title: "Vale oficial por makis 🍣",
+                message: "Promesa pendiente: este cupón desbloquea nuestra salida por makis. Puedes canjearlo exactamente el día que tú estés libre y sin apuros, yo invito.",
+                voucher: "Cupón oficial: Salida por makis (¡Yo invito!) 🍣💜",
+                song: null
+            },
+            {
+                day: 15,
+                theme: "lavender",
+                seal: "heart",
+                title: "Lo mejor de coincidir contigo 💜",
+                message: "Me encanta ver cómo iluminas cada lugar al que llegas con tu autenticidad; coincidir contigo en esta etapa ha sido de las cosas más lindas que me han pasado.",
+                voucher: null,
+                song: null
+            },
+            {
+                day: 16,
+                theme: "special",
+                seal: "heart",
+                title: "Eres única tal como eres 💜",
+                message: "Recuerda siempre que eres perfecta tal como eres; esa sensibilidad tan bonita, tu nobleza, tu forma de cuidar cada detalle y esa dulzura tan tuya te hacen completamente única. Escucha 'Heartbeat' hoy, que sé que es tu favorita, y recuerda que cada vez que la escucho es imposible no pensar en ti y en lo especial que eres para mí.",
+                voucher: null,
+                song: {
+                    label: "Heartbeat — BTS",
+                    youtube: "https://www.youtube.com/watch?v=MGOzWCGT97o&list=RDMGOzWCGT97o&start_radio=1",
+                    spotify: "https://open.spotify.com/intl-es/track/4ZISkGo0j60iyLbme2rAkC"
+                }
+            },
+            {
+                day: 17,
+                theme: "deep",
+                seal: "snowflake",
+                title: "Dato oficial de diciembre 🎂",
+                message: "Solo pasaba a recordarte que ya tienes 20 años aunque te niegues a aceptarlo shasjd. Igual sigues siendo la mejor.",
+                voucher: null,
+                song: null
+            },
+            {
+                day: 18,
+                theme: "lavender",
+                seal: "heart",
+                title: "Vale por una tarde en un lugar bonito 🌇",
+                message: "Válido por ir a pasear a un lugar bonito, conversar tranquilos o ver el atardecer sin prisas cuando tú puedas.",
+                voucher: "Cupón especial: Tarde de paseo y atardecer sin prisas 🌇✨",
+                song: null
+            },
+            {
+                day: 19,
+                theme: "lilac",
+                seal: "snowflake",
+                title: "Algo que me encanta de ti ✨",
+                message: "Me encanta la transparencia de tu corazón y esa manera tan sincera que tienes de demostrar cariño; eres de esas personas que iluminan la vida de quienes tienen la suerte de tenerte cerca.",
+                voucher: null,
+                song: null
+            },
+            {
+                day: 20,
+                theme: "special",
+                seal: "snowflake",
+                title: "Una melodía pensada para ti 🎄",
+                message: "Escucha 'Christmas Tree' de V hoy. En un mundo lleno de millones de estrellas, tú siempre logras ser la única que ilumina mis noches y le da calma a mis días.",
+                voucher: null,
+                song: {
+                    label: "Christmas Tree — V",
+                    youtube: "https://www.youtube.com/watch?v=lj8TV9q59P4&list=RDlj8TV9q59P4&start_radio=1",
+                    spotify: "https://open.spotify.com/intl-es/track/5J5UYsUH9aVo4SWbfZUXMb"
+                }
+            },
+            {
+                day: 21,
+                theme: "lavender",
+                seal: "heart",
+                title: "Gracias por ser tú 🤍",
+                message: "Gracias por ser exactamente como eres, por tu autenticidad, por tu esencia tan bonita y por hacer que cada detalle contigo valga el doble.",
+                voucher: null,
+                song: null
+            },
+            {
+                day: 22,
+                theme: "lilac",
+                seal: "snowflake",
+                title: "Carta a Santa 🎅",
+                message: "Ya le pedí a Santa que te regale mucha tranquilidad, salud y que todos tus deseos para el próximo año se cumplan uno por uno.",
+                voucher: null,
+                song: null
+            },
+            {
+                day: 23,
+                theme: "deep",
+                seal: "heart",
+                title: "Ya casi es Navidad ✨",
+                message: "Faltan solo dos días para Navidad y mi mayor deseo es verte siempre feliz, tranquila y sonriendo así de bonito.",
+                voucher: null,
+                song: null
+            },
+            {
+                day: 24,
+                theme: "lavender",
+                seal: "snowflake",
+                title: "Feliz Nochebuena, Dani 🕯️",
+                message: "Espero que pases una Nochebuena preciosa junto a tu familia, llena de abrazos sinceros, buena comida y mucha paz. Cuídate mucho hoy.",
+                voucher: null,
+                song: null
+            },
+            {
+                day: 25,
+                theme: "special",
+                seal: "heart",
+                title: "Feliz Navidad, Dani 🎄💜",
+                message: "Llegaste al último día de este calendario, pero lo más bonito apenas empieza. Quería aprovechar hoy para decirte lo agradecido que estoy de haber vuelto a coincidir contigo este año. Eres una mujer increíble, inteligente, dulce y con un corazón enorme; admiro todo lo que eres y me hace muy feliz poder compartir momentos contigo. Esta noche todos los fuegos artificiales que iluminan el cielo son para ti, deseando que tu vida siempre brille igual de bonito y llena de luz. Feliz Navidad, Dani.",
+                voucher: "Esta noche todos los fuegos artificiales en el cielo son para ti ✨🎆",
+                song: null
+            }
+        ];
+
+        // =========================================================================
+        // ILUSTRACIONES SVG TEMÁTICAS PARA CADA UNO DE LOS 25 DÍAS
+        // =========================================================================
+        function getDayIllustration(day) {
+            const svgs = {
+                1: `<svg viewBox="0 0 100 100" class="w-full h-full">
+                        <rect x="22" y="42" width="56" height="42" rx="8" fill="#93267a" stroke="#f3c65f" stroke-width="2.5"/>
+                        <rect x="18" y="32" width="64" height="14" rx="5" fill="#b83299" stroke="#f3c65f" stroke-width="2.5"/>
+                        <rect x="45" y="32" width="10" height="52" fill="#f3c65f"/>
+                        <path d="M50 32 C35 12, 22 25, 45 32 M50 32 C65 12, 78 25, 55 32" fill="none" stroke="#fce59d" stroke-width="3.5" stroke-linecap="round"/>
+                        <circle cx="25" cy="18" r="2.5" fill="#fce59d"/><circle cx="76" cy="20" r="3" fill="#f3c65f"/><circle cx="82" cy="52" r="2" fill="#fce59d"/>
+                    </svg>`,
+                2: `<svg viewBox="0 0 100 100" class="w-full h-full">
+                        <path d="M50 85 L50 52" stroke="#34d399" stroke-width="4" stroke-linecap="round"/>
+                        <path d="M50 70 Q35 62 32 72 Q42 78 50 70" fill="#10b981"/>
+                        <path d="M50 64 Q65 56 68 66 Q58 72 50 64" fill="#34d399"/>
+                        <path d="M35 45 C32 25, 45 20, 50 32 C55 20, 68 25, 65 45 C62 56, 38 56, 35 45 Z" fill="#f472b6" stroke="#fce59d" stroke-width="2"/>
+                        <circle cx="50" cy="40" r="5" fill="#fde047"/>
+                        <circle cx="28" cy="26" r="2.5" fill="#fce59d"/><circle cx="72" cy="24" r="2" fill="#fce59d"/>
+                    </svg>`,
+                3: `<svg viewBox="0 0 100 100" class="w-full h-full">
+                        <path d="M25 78 L65 32" stroke="#f3c65f" stroke-width="5" stroke-linecap="round"/>
+                        <polygon points="68,16 72,26 83,27 74,34 77,45 68,38 59,45 62,34 53,27 64,26" fill="#fce59d" stroke="#f3c65f" stroke-width="1.5"/>
+                        <circle cx="38" cy="30" r="3" fill="#c084fc"/><circle cx="80" cy="52" r="3.5" fill="#f472b6"/><circle cx="48" cy="68" r="2.5" fill="#fce59d"/>
+                    </svg>`,
+                4: `<svg viewBox="0 0 100 100" class="w-full h-full">
+                        <path d="M20 35 Q35 30 50 38 Q65 30 80 35 L80 75 Q65 70 50 78 Q35 70 20 75 Z" fill="#6d28d9" stroke="#f3c65f" stroke-width="2.5"/>
+                        <line x1="50" y1="38" x2="50" y2="78" stroke="#f3c65f" stroke-width="2.5"/>
+                        <line x1="27" y1="46" x2="43" y2="48" stroke="#e9d5ff" stroke-width="2" stroke-linecap="round"/>
+                        <line x1="27" y1="56" x2="43" y2="58" stroke="#e9d5ff" stroke-width="2" stroke-linecap="round"/>
+                        <line x1="57" y1="48" x2="73" y2="46" stroke="#e9d5ff" stroke-width="2" stroke-linecap="round"/>
+                        <polygon points="50,12 52,19 59,20 53,24 55,31 50,27 45,31 47,24 41,20 48,19" fill="#fce59d"/>
+                    </svg>`,
+                5: `<svg viewBox="0 0 100 100" class="w-full h-full">
+                        <circle cx="50" cy="52" r="32" fill="#1e1b4b" stroke="#f3c65f" stroke-width="3.5"/>
+                        <circle cx="50" cy="52" r="26" fill="none" stroke="#a855f7" stroke-width="1.5" stroke-dasharray="3 4"/>
+                        <line x1="50" y1="52" x2="50" y2="30" stroke="#fce59d" stroke-width="3.5" stroke-linecap="round"/>
+                        <line x1="50" y1="52" x2="50" y2="34" stroke="#f472b6" stroke-width="2.5" stroke-linecap="round"/>
+                        <circle cx="50" cy="52" r="3.5" fill="#f3c65f"/>
+                        <text x="50" y="16" text-anchor="middle" fill="#fce59d" font-size="11" font-weight="bold">00:00 ✨</text>
+                    </svg>`,
+                6: `<svg viewBox="0 0 100 100" class="w-full h-full">
+                        <circle cx="50" cy="50" r="30" fill="#f3c65f" stroke="#fef08a" stroke-width="2.5"/>
+                        <path d="M36 44 Q40 39 44 44" fill="none" stroke="#3b0764" stroke-width="3" stroke-linecap="round"/>
+                        <path d="M56 44 Q60 39 64 44" fill="none" stroke="#3b0764" stroke-width="3" stroke-linecap="round"/>
+                        <path d="M35 55 Q50 70 65 55" fill="none" stroke="#3b0764" stroke-width="3.5" stroke-linecap="round"/>
+                        <circle cx="32" cy="52" r="4" fill="#fb7185" opacity="0.65"/>
+                        <circle cx="68" cy="52" r="4" fill="#fb7185" opacity="0.65"/>
+                    </svg>`,
+                7: `<svg viewBox="0 0 100 100" class="w-full h-full">
+                        <!-- Tierno Koala dormido estilo Koya -->
+                        <circle cx="24" cy="46" r="14" fill="#60a5fa" stroke="#dbeafe" stroke-width="2"/>
+                        <circle cx="24" cy="46" r="7" fill="#eff6ff"/>
+                        <circle cx="76" cy="46" r="14" fill="#60a5fa" stroke="#dbeafe" stroke-width="2"/>
+                        <circle cx="76" cy="46" r="7" fill="#eff6ff"/>
+                        <ellipse cx="50" cy="54" rx="26" ry="22" fill="#7cc6fe" stroke="#dbeafe" stroke-width="2"/>
+                        <ellipse cx="50" cy="57" rx="6" ry="9" fill="#3b0764"/>
+                        <path d="M35 50 Q40 54 44 50" fill="none" stroke="#1e1b4b" stroke-width="2.5" stroke-linecap="round"/>
+                        <path d="M56 50 Q60 54 65 50" fill="none" stroke="#1e1b4b" stroke-width="2.5" stroke-linecap="round"/>
+                        <text x="74" y="26" fill="#fce59d" font-size="12" font-weight="bold">zZ</text>
+                    </svg>`,
+                8: `<svg viewBox="0 0 100 100" class="w-full h-full">
+                        <polygon points="36,52 64,52 50,86" fill="#d97706" stroke="#fde68a" stroke-width="2"/>
+                        <circle cx="42" cy="44" r="13" fill="#f472b6"/>
+                        <circle cx="58" cy="44" r="13" fill="#c084fc"/>
+                        <circle cx="50" cy="32" r="14" fill="#fef3c7"/>
+                        <circle cx="50" cy="17" r="4" fill="#ef4444"/>
+                        <path d="M50 13 Q54 9 57 12" fill="none" stroke="#34d399" stroke-width="2"/>
+                    </svg>`,
+                9: `<svg viewBox="0 0 100 100" class="w-full h-full">
+                        <polygon points="50,14 60,36 84,39 66,55 71,79 50,67 29,79 34,55 16,39 40,36" fill="#f3c65f" stroke="#fef9c3" stroke-width="2.5"/>
+                        <circle cx="50" cy="48" r="10" fill="#a855f7" opacity="0.5"/>
+                        <circle cx="22" cy="22" r="2.5" fill="#fce59d"/><circle cx="78" cy="22" r="2.5" fill="#fce59d"/>
+                    </svg>`,
+                10: `<svg viewBox="0 0 100 100" class="w-full h-full">
+                        <!-- Flor de nieve blanca y brillante -->
+                        <g stroke="#e0f2fe" stroke-width="3.5" stroke-linecap="round">
+                            <line x1="50" y1="16" x2="50" y2="84"/>
+                            <line x1="16" y1="50" x2="84" y2="50"/>
+                            <line x1="26" y1="26" x2="74" y2="74"/>
+                            <line x1="74" y1="26" x2="26" y2="74"/>
+                        </g>
+                        <circle cx="50" cy="50" r="11" fill="#ffffff" stroke="#7dd3fc" stroke-width="2.5"/>
+                        <circle cx="50" cy="50" r="4" fill="#f3c65f"/>
+                    </svg>`,
+                11: `<svg viewBox="0 0 100 100" class="w-full h-full">
+                        <polygon points="54,14 28,54 48,54 42,86 72,44 52,44" fill="#f3c65f" stroke="#fef08a" stroke-width="2.5" stroke-linejoin="round"/>
+                        <circle cx="26" cy="28" r="3" fill="#c084fc"/><circle cx="74" cy="70" r="3" fill="#f472b6"/>
+                    </svg>`,
+                12: `<svg viewBox="0 0 100 100" class="w-full h-full">
+                        <path d="M18 72 Q45 55 72 32" fill="none" stroke="#fce59d" stroke-width="3.5" stroke-dasharray="4 3"/>
+                        <path d="M22 80 Q50 64 74 42" fill="none" stroke="#c084fc" stroke-width="2"/>
+                        <polygon points="75,16 79,26 90,27 81,34 84,45 75,38 66,45 69,34 60,27 71,26" fill="#f3c65f" stroke="#fff" stroke-width="1.5"/>
+                    </svg>`,
+                13: `<svg viewBox="0 0 100 100" class="w-full h-full">
+                        <rect x="20" y="24" width="60" height="56" rx="10" fill="#2e1065" stroke="#f3c65f" stroke-width="2.5"/>
+                        <rect x="20" y="24" width="60" height="16" rx="8" fill="#93267a"/>
+                        <text x="50" y="35" text-anchor="middle" fill="#fce59d" font-size="9" font-weight="bold">3 OCT 💜</text>
+                        <path d="M50 68 C36 56, 36 44, 50 51 C64 44, 64 56, 50 68 Z" fill="#f472b6"/>
+                    </svg>`,
+                14: `<svg viewBox="0 0 100 100" class="w-full h-full">
+                        <!-- Makis deliciosos -->
+                        <ellipse cx="36" cy="54" rx="16" ry="12" fill="#1e293b" stroke="#f3c65f" stroke-width="2"/>
+                        <ellipse cx="36" cy="51" rx="13" ry="9" fill="#ffffff"/>
+                        <circle cx="36" cy="51" r="5" fill="#fb7185"/>
+                        <ellipse cx="64" cy="58" rx="16" ry="12" fill="#1e293b" stroke="#f3c65f" stroke-width="2"/>
+                        <ellipse cx="64" cy="55" rx="13" ry="9" fill="#ffffff"/>
+                        <circle cx="64" cy="55" r="5" fill="#34d399"/>
+                        <line x1="22" y1="26" x2="78" y2="34" stroke="#f3c65f" stroke-width="3" stroke-linecap="round"/>
+                        <line x1="22" y1="33" x2="78" y2="37" stroke="#d97706" stroke-width="3" stroke-linecap="round"/>
+                    </svg>`,
+                15: `<svg viewBox="0 0 100 100" class="w-full h-full">
+                        <circle cx="42" cy="50" r="20" fill="none" stroke="#c084fc" stroke-width="3.5"/>
+                        <circle cx="58" cy="50" r="20" fill="none" stroke="#f3c65f" stroke-width="3.5"/>
+                        <path d="M50 60 C40 51, 40 42, 50 47 C60 42, 60 51, 50 60 Z" fill="#f472b6"/>
+                    </svg>`,
+                16: `<svg viewBox="0 0 100 100" class="w-full h-full">
+                        <!-- Corazón brillante con ondas musicales -->
+                        <path d="M50 76 C22 55, 22 30, 50 42 C78 30, 78 55, 50 76 Z" fill="#a855f7" stroke="#fce59d" stroke-width="2.5"/>
+                        <path d="M16 50 L26 50 L30 38 L35 62 L40 44 L44 50 L56 50 L60 38 L65 62 L70 44 L74 50 L84 50" fill="none" stroke="#fce59d" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>`,
+                17: `<svg viewBox="0 0 100 100" class="w-full h-full">
+                        <rect x="24" y="48" width="52" height="30" rx="8" fill="#db2777" stroke="#fce59d" stroke-width="2.5"/>
+                        <path d="M24 56 Q34 63 42 56 Q50 63 58 56 Q66 63 76 56" fill="none" stroke="#fef3c7" stroke-width="3"/>
+                        <rect x="47" y="30" width="6" height="18" rx="2" fill="#c084fc"/>
+                        <path d="M50 18 Q55 24 50 29 Q45 24 50 18 Z" fill="#fde047"/>
+                        <text x="50" y="72" text-anchor="middle" fill="#fff" font-size="11" font-weight="bold">20 ✨</text>
+                    </svg>`,
+                18: `<svg viewBox="0 0 100 100" class="w-full h-full">
+                        <!-- Atardecer dorado y morado -->
+                        <rect x="16" y="20" width="68" height="60" rx="14" fill="#3b0764" stroke="#f3c65f" stroke-width="2"/>
+                        <circle cx="50" cy="54" r="18" fill="#fb923c"/>
+                        <circle cx="50" cy="54" r="13" fill="#fde047"/>
+                        <path d="M16 58 Q35 54 50 58 Q65 62 84 58 L84 70 Q84 80 74 80 L26 80 Q16 80 16 70 Z" fill="#1e1b4b"/>
+                        <line x1="36" y1="66" x2="64" y2="66" stroke="#f3c65f" stroke-width="2" stroke-linecap="round"/>
+                    </svg>`,
+                19: `<svg viewBox="0 0 100 100" class="w-full h-full">
+                        <polygon points="50,18 76,42 50,82 24,42" fill="#38bdf8" stroke="#fce59d" stroke-width="2.5"/>
+                        <polygon points="50,18 63,42 50,82 37,42" fill="#bae6fd" opacity="0.6"/>
+                        <line x1="24" y1="42" x2="76" y2="42" stroke="#ffffff" stroke-width="2"/>
+                    </svg>`,
+                20: `<svg viewBox="0 0 100 100" class="w-full h-full">
+                        <!-- Árbol navideño estrellado -->
+                        <rect x="44" y="72" width="12" height="12" rx="2" fill="#92400e"/>
+                        <polygon points="50,22 24,72 76,72" fill="#065f46" stroke="#f3c65f" stroke-width="2.5" stroke-linejoin="round"/>
+                        <polygon points="50,10 53,17 61,18 55,23 57,30 50,26 43,30 45,23 39,18 47,17" fill="#fce59d"/>
+                        <circle cx="44" cy="48" r="3.5" fill="#f472b6"/><circle cx="57" cy="58" r="3.5" fill="#c084fc"/><circle cx="40" cy="64" r="3.5" fill="#f3c65f"/>
+                    </svg>`,
+                21: `<svg viewBox="0 0 100 100" class="w-full h-full">
+                        <path d="M50 76 C20 54, 20 26, 50 40 C80 26, 80 54, 50 76 Z" fill="#fdf8f0" stroke="#f3c65f" stroke-width="3"/>
+                        <circle cx="50" cy="48" r="6" fill="#c084fc"/>
+                    </svg>`,
+                22: `<svg viewBox="0 0 100 100" class="w-full h-full">
+                        <!-- Gorrito y detalle de Santa -->
+                        <circle cx="50" cy="56" r="20" fill="#fed7aa"/>
+                        <path d="M32 58 Q50 82 68 58" fill="#ffffff"/>
+                        <path d="M30 46 Q50 14 72 46 Z" fill="#dc2626" stroke="#f3c65f" stroke-width="2"/>
+                        <rect x="28" y="43" width="44" height="8" rx="4" fill="#ffffff"/>
+                        <circle cx="74" cy="46" r="6" fill="#ffffff"/>
+                        <circle cx="44" cy="53" r="2" fill="#1e1b4b"/><circle cx="56" cy="53" r="2" fill="#1e1b4b"/>
+                    </svg>`,
+                23: `<svg viewBox="0 0 100 100" class="w-full h-full">
+                        <path d="M36 34 Q36 22 50 22 Q64 22 64 34 L70 64 L30 64 Z" fill="#f3c65f" stroke="#fef9c3" stroke-width="2.5"/>
+                        <circle cx="50" cy="68" r="6" fill="#d97706"/>
+                        <path d="M42 22 L50 14 L58 22" fill="none" stroke="#f472b6" stroke-width="3" stroke-linecap="round"/>
+                    </svg>`,
+                24: `<svg viewBox="0 0 100 100" class="w-full h-full">
+                        <!-- Velas de Nochebuena -->
+                        <rect x="32" y="42" width="14" height="38" rx="4" fill="#fef3c7" stroke="#f3c65f" stroke-width="2"/>
+                        <rect x="54" y="34" width="14" height="46" rx="4" fill="#fce7f3" stroke="#f3c65f" stroke-width="2"/>
+                        <path d="M39 27 Q44 34 39 40 Q34 34 39 27 Z" fill="#fb923c"/>
+                        <path d="M61 19 Q66 26 61 32 Q56 26 61 19 Z" fill="#fde047"/>
+                    </svg>`,
+                25: `<svg viewBox="0 0 100 100" class="w-full h-full">
+                        <!-- Fuegos artificiales iluminando el cielo nocturno -->
+                        <g stroke-linecap="round" stroke-width="3">
+                            <line x1="50" y1="45" x2="50" y2="16" stroke="#fce59d"/>
+                            <line x1="50" y1="45" x2="50" y2="74" stroke="#f3c65f"/>
+                            <line x1="50" y1="45" x2="22" y2="45" stroke="#c084fc"/>
+                            <line x1="50" y1="45" x2="78" y2="45" stroke="#f472b6"/>
+                            <line x1="50" y1="45" x2="30" y2="25" stroke="#38bdf8"/>
+                            <line x1="50" y1="45" x2="70" y2="25" stroke="#fce59d"/>
+                            <line x1="50" y1="45" x2="30" y2="65" stroke="#f472b6"/>
+                            <line x1="50" y1="45" x2="70" y2="65" stroke="#c084fc"/>
+                        </g>
+                        <circle cx="50" cy="45" r="5" fill="#ffffff"/>
+                        <circle cx="22" cy="24" r="2.5" fill="#fce59d"/><circle cx="78" cy="24" r="2.5" fill="#fce59d"/>
+                    </svg>`
+            };
+            return svgs[day] || svgs[1];
+        }
+
+        // =========================================================================
+        // ESTADO GLOBAL E INICIALIZACIÓN DE LA PÁGINA
+        // =========================================================================
+        let soundEnabled = true;
+        let openedDays = [];
+
+        // Cargar progreso guardado e inicializar la página
+        document.addEventListener('DOMContentLoaded', () => {
+            try {
+                const saved = localStorage.getItem('danitza_advent_opened_2026');
+                if (saved) openedDays = JSON.parse(saved);
+            } catch (e) {
+                openedDays = [];
+            }
+
+            renderLights();
+            renderCalendar();
+            updateStats();
+            initSnowfall();
+        });
+
+        // Generar guirnalda de luces navideñas
+        function renderLights() {
+            const container = document.getElementById('christmas-lights');
+            if (!container) return;
+            const colors = ['bg-amber-300', 'bg-purple-400', 'bg-pink-400', 'bg-yellow-200', 'bg-violet-300'];
+            container.innerHTML = Array.from({ length: 24 }, (_, i) => {
+                const color = colors[i % colors.length];
+                const delay = (i * 0.18).toFixed(2);
+                return `<span class="light-bulb ${color} shadow-[0_0_10px_currentColor]" style="animation-delay: ${delay}s"></span>`;
+            }).join('');
+        }
+
+        // Acción del botón "Abrir mi Calendario 🎄" en la portada
+        function enterCalendar() {
+            const welcome = document.getElementById('welcome-screen');
+            if (welcome) {
+                welcome.classList.add('opacity-0', 'scale-105', 'pointer-events-none');
+                setTimeout(() => {
+                    welcome.classList.add('hidden');
+                }, 700);
+            }
+
+            const bgMusic = document.getElementById('bg-music');
+            if (bgMusic && soundEnabled) {
+                bgMusic.volume = 0.45;
+                bgMusic.play().catch((err) => {
+                    console.warn('No se pudo iniciar la reproducción automática:', err);
+                });
+            }
+        }
+
+        // Lógica de fechas reales: diciembre de 2026 (días 1 al 4 abiertos hoy, 5 al 25 según avance diciembre)
+        function isDayUnlocked(dayNumber) {
+            const now = new Date();
+            const year = now.getFullYear();
+            const month = now.getMonth(); // 11 = Diciembre
+            const date = now.getDate();
+
+            if (year > 2026) return true;
+            if (year === 2026 && month === 11) {
+                return dayNumber <= date;
+            }
+            return dayNumber <= 4;
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            const icon = document.getElementById('sound-icon');
+            const label = document.getElementById('sound-label');
+            const bgMusic = document.getElementById('bg-music');
+
+            if (soundEnabled) {
+                icon.className = 'fa-solid fa-volume-high text-xmas-gold';
+                label.textContent = 'Mikrokosmos: Activa 🎶';
+                if (bgMusic) {
+                    bgMusic.volume = 0.45;
+                    bgMusic.play().catch(() => {});
+                }
+            } else {
+                icon.className = 'fa-solid fa-volume-xmark text-purple-300/60';
+                label.textContent = 'Mikrokosmos: Silenciada 🔇';
+                if (bgMusic) {
+                    bgMusic.pause();
+                }
+            }
+        }
+
+        // Renderizar las 25 casillas estilo Sobre Navideño en Tonos Lila Pastel, Lavanda y Morado Profundo
+        function renderCalendar() {
+            const grid = document.getElementById('calendar-grid');
+            const specialDays = [10, 14, 16, 20, 25];
+            
+            grid.innerHTML = adventDays.map(item => {
+                const unlocked = isDayUnlocked(item.day);
+                const isOpened = openedDays.includes(item.day);
+                const isSpecial = specialDays.includes(item.day);
+                const isDay25 = item.day === 25;
+
+                // Paleta detallada de sobres en lila pastel, lavanda y morado profundo con borde satinado/dorado
+                let cardBg = "bg-gradient-to-b from-purple-900/75 via-[#241145]/85 to-[#160a2c]/95 border-purple-300/45 shadow-[0_8px_24px_rgba(167,139,250,0.16)]";
+                let flapFill = "rgba(216, 180, 254, 0.16)";
+                let flapStroke = "#d8b4fe";
+
+                if (item.day % 3 === 1) {
+                    // Lila pastel satinado
+                    cardBg = "bg-gradient-to-b from-[#3b216b]/85 via-[#28144d]/90 to-[#190c33]/95 border-purple-200/55 shadow-[0_8px_24px_rgba(196,181,253,0.2)]";
+                    flapFill = "rgba(233, 213, 255, 0.18)";
+                    flapStroke = "#e9d5ff";
+                } else if (item.day % 3 === 2) {
+                    // Lavanda suave
+                    cardBg = "bg-gradient-to-b from-[#341a63]/85 via-[#221042]/90 to-[#140929]/95 border-violet-300/50 shadow-[0_8px_24px_rgba(167,139,250,0.18)]";
+                    flapFill = "rgba(196, 181, 253, 0.16)";
+                    flapStroke = "#c4b5fd";
+                } else {
+                    // Morado profundo con acento dorado
+                    cardBg = "bg-gradient-to-b from-[#2a1252]/90 via-[#1b0b38]/95 to-[#110624]/95 border-xmas-gold/50 shadow-[0_8px_24px_rgba(243,198,95,0.14)]";
+                    flapFill = "rgba(243, 198, 95, 0.12)";
+                    flapStroke = "#f3c65f";
+                }
+
+                if (isSpecial) {
+                    cardBg = "bg-gradient-to-br from-[#4c248a]/90 via-[#321563]/90 to-[#1e0b3d]/95 border-xmas-gold animate-pulse-gold shadow-[0_10px_30px_rgba(243,198,95,0.3)]";
+                    flapFill = "rgba(243, 198, 95, 0.2)";
+                    flapStroke = "#f3c65f";
+                }
+                if (isDay25) {
+                    cardBg += " col-span-2 sm:col-span-1";
+                }
+
+                // Sello lacrado central (corazón o copo de nieve)
+                const sealHTML = item.seal === 'heart'
+                    ? `<div class="w-10 h-10 rounded-full bg-gradient-to-br from-fuchsia-700 via-purple-800 to-indigo-950 border-2 border-xmas-gold/90 shadow-[0_3px_10px_rgba(0,0,0,0.45),inset_0_1px_3px_rgba(255,255,255,0.35)] flex items-center justify-center text-xmas-goldLight group-hover:scale-110 transition-transform">
+                           <i class="fa-solid fa-heart text-xs drop-shadow"></i>
+                       </div>`
+                    : `<div class="w-10 h-10 rounded-full bg-gradient-to-br from-violet-400 via-purple-600 to-indigo-900 border-2 border-purple-200/90 shadow-[0_3px_10px_rgba(0,0,0,0.45),inset_0_1px_3px_rgba(255,255,255,0.45)] flex items-center justify-center text-white group-hover:scale-110 transition-transform">
+                           <i class="fa-regular fa-snowflake text-sm drop-shadow"></i>
+                       </div>`;
+
+                return `
+                <button id="envelope-${item.day}" onclick="handleDayClick(${item.day})" 
+                    class="envelope-card group relative aspect-[4/3] sm:aspect-square rounded-3xl ${cardBg} border-2 p-3.5 flex flex-col items-center justify-between overflow-hidden text-center ${!unlocked ? 'locked opacity-65 cursor-not-allowed' : 'cursor-pointer'}">
+                    
+                    <!-- Solapa Superior Marcada con Borde Satinado/Dorado -->
+                    <svg viewBox="0 0 100 54" preserveAspectRatio="none" class="envelope-flap absolute top-0 left-0 w-full h-[55%] pointer-events-none z-0 drop-shadow-[0_3px_6px_rgba(0,0,0,0.35)]">
+                        <polygon points="0,0 100,0 50,51" fill="${flapFill}" />
+                        <polyline points="0,0 50,51 100,0" fill="none" stroke="${flapStroke}" stroke-width="2" />
+                    </svg>
+
+                    <!-- Pliegues inferiores y laterales de sobre de carta navideña -->
+                    <svg viewBox="0 0 100 100" preserveAspectRatio="none" class="absolute inset-0 w-full h-full pointer-events-none opacity-35 z-0">
+                        <line x1="0" y1="100" x2="38" y2="55" stroke="${flapStroke}" stroke-width="1.2"/>
+                        <line x1="100" y1="100" x2="62" y2="55" stroke="${flapStroke}" stroke-width="1.2"/>
+                        <line x1="38" y1="55" x2="62" y2="55" stroke="${flapStroke}" stroke-width="0.9" stroke-dasharray="2 2"/>
+                    </svg>
+
+                    <!-- Parte superior: Etiqueta Dic y estado -->
+                    <div class="relative z-10 w-full flex justify-between items-center text-xs">
+                        <span class="font-festive text-[10px] tracking-widest uppercase text-purple-200 font-bold">Dic</span>
+                        ${!unlocked 
+                            ? `<span class="w-6 h-6 rounded-full bg-black/50 border border-purple-300/25 flex items-center justify-center text-purple-200/85"><i class="fa-solid fa-lock text-[10px]"></i></span>`
+                            : isOpened 
+                                ? `<span class="w-6 h-6 rounded-full bg-xmas-gold text-xmas-night flex items-center justify-center font-bold shadow"><i class="fa-solid fa-check text-[10px]"></i></span>`
+                                : `<span class="w-2.5 h-2.5 rounded-full bg-xmas-gold animate-ping"></span>`
+                        }
+                    </div>
+
+                    <!-- Centro: Sello Lacrado + Número del Día -->
+                    <div class="relative z-10 my-auto flex flex-col items-center gap-1">
+                        ${sealHTML}
+                        <span class="font-festive text-2xl sm:text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-b from-white via-purple-100 to-xmas-goldLight drop-shadow">
+                            ${item.day}
+                        </span>
+                    </div>
+
+                    <!-- Parte inferior: Estado de apertura -->
+                    <div class="relative z-10 flex items-center gap-1 text-[11px] font-medium text-purple-100/90">
+                        <span>${isOpened ? 'Carta leída' : (unlocked ? 'Abrir sobre' : `${item.day} Dic`)}</span>
+                    </div>
+                </button>
+                `;
+            }).join('');
+        }
+
+        // Manejar clic en un sobre con animación suave de apertura
+        function handleDayClick(dayNumber) {
+            if (!isDayUnlocked(dayNumber)) {
+                showToast(`¡Paciencia, Dani! Este sobre se abre el ${dayNumber} de diciembre 💜`);
+                return;
+            }
+
+            const dayData = adventDays.find(d => d.day === dayNumber);
+            if (!dayData) return;
+
+            const envelopeEl = document.getElementById(`envelope-${dayNumber}`);
+            if (envelopeEl) {
+                envelopeEl.classList.add('opening');
+            }
+
+            setTimeout(() => {
+                if (envelopeEl) envelopeEl.classList.remove('opening');
+
+                if (!openedDays.includes(dayNumber)) {
+                    openedDays.push(dayNumber);
+                    localStorage.setItem('danitza_advent_opened_2026', JSON.stringify(openedDays));
+                    updateStats();
+                    renderCalendar();
+                }
+
+                openModal(dayData);
+            }, 260);
+        }
+
+        // Abrir Modal con la ilustración SVG, mensaje, cupón y enlaces musicales
+        function openModal(data) {
+            const modal = document.getElementById('day-modal');
+            const box = document.getElementById('modal-box');
+
+            document.getElementById('modal-day-label').textContent = `Día ${data.day} de Diciembre`;
+            document.getElementById('modal-illustration').innerHTML = getDayIllustration(data.day);
+            document.getElementById('modal-title').textContent = data.title;
+            document.getElementById('modal-message').textContent = data.message;
+
+            const extraBox = document.getElementById('modal-extra-box');
+            let extraHTML = '';
+
+            if (data.voucher) {
+                extraHTML += `
+                    <div class="bg-gradient-to-r from-xmas-crimson/45 to-purple-900/55 border border-dashed border-xmas-gold/80 rounded-xl p-3.5 text-center">
+                        <span class="text-[10px] uppercase tracking-widest text-xmas-gold block font-bold mb-1">Vale Especial para Dani</span>
+                        <p class="text-sm font-bold text-white">${data.voucher}</p>
+                    </div>
+                `;
+            }
+
+            if (data.song) {
+                extraHTML += `
+                    <div class="space-y-2.5">
+                        <div class="flex items-center justify-center gap-2 text-xs text-xmas-goldLight font-bold">
+                            <i class="fa-solid fa-headphones"></i>
+                            <span>${data.song.label}</span>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2.5">
+                            <a href="${data.song.youtube}" target="_blank" rel="noopener noreferrer" 
+                               class="flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-red-600/90 hover:bg-red-500 text-white text-xs font-bold transition-all shadow-md">
+                                <i class="fa-brands fa-youtube text-base"></i>
+                                <span>YouTube</span>
+                            </a>
+                            <a href="${data.song.spotify}" target="_blank" rel="noopener noreferrer" 
+                               class="flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-emerald-600/90 hover:bg-emerald-500 text-white text-xs font-bold transition-all shadow-md">
+                                <i class="fa-brands fa-spotify text-base"></i>
+                                <span>Spotify</span>
+                            </a>
+                        </div>
+                    </div>
+                `;
+            }
+
+            if (extraHTML) {
+                extraBox.classList.remove('hidden');
+                extraBox.innerHTML = extraHTML;
+            } else {
+                extraBox.classList.add('hidden');
+                extraBox.innerHTML = '';
+            }
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            requestAnimationFrame(() => {
+                box.classList.remove('scale-95', 'opacity-0');
+                box.classList.add('scale-100', 'opacity-100');
+            });
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('day-modal');
+            const box = document.getElementById('modal-box');
+            box.classList.remove('scale-100', 'opacity-100');
+            box.classList.add('scale-95', 'opacity-0');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }, 200);
+        }
+
+        // Actualizar barra de progreso y contador
+        function updateStats() {
+            const count = openedDays.length;
+            document.getElementById('opened-counter').textContent = count;
+            const percent = Math.round((count / 25) * 100);
+            document.getElementById('progress-bar').style.width = `${percent}%`;
+        }
+
+        // Notificación Toast
+        function showToast(msg) {
+            const toast = document.getElementById('toast-alert');
+            document.getElementById('toast-text').textContent = msg;
+            toast.classList.remove('hidden');
+            toast.classList.add('flex');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('flex');
+            }, 3200);
+        }
+
+        // Animación de Nieve Cayendo en Canvas
+        function initSnowfall() {
+            const canvas = document.getElementById('snow-canvas');
+            const ctx = canvas.getContext('2d');
+            let width = canvas.width = window.innerWidth;
+            let height = canvas.height = window.innerHeight;
+
+            window.addEventListener('resize', () => {
+                width = canvas.width = window.innerWidth;
+                height = canvas.height = window.innerHeight;
+            });
+
+            const flakes = Array.from({ length: 75 }, () => ({
+                x: Math.random() * width,
+                y: Math.random() * height,
+                r: Math.random() * 3 + 1,
+                d: Math.random() * 1 + 0.4,
+                wobble: Math.random() * Math.PI * 2
+            }));
+
+            function draw() {
+                ctx.clearRect(0, 0, width, height);
+                ctx.fillStyle = "rgba(255, 250, 240, 0.75)";
+                ctx.beginPath();
+                for (let f of flakes) {
+                    ctx.moveTo(f.x, f.y);
+                    ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+                }
+                ctx.fill();
+
+                for (let f of flakes) {
+                    f.y += f.d;
+                    f.wobble += 0.015;
+                    f.x += Math.sin(f.wobble) * 0.6;
+
+                    if (f.y > height) {
+                        f.y = -5;
+                        f.x = Math.random() * width;
+                    }
+                }
+                requestAnimationFrame(draw);
+            }
+            draw();
+        }
+    </script>
+</body>
+</html>
